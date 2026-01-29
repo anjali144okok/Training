@@ -1,0 +1,191 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ book.title }} - Library Management System{% endblock %}
+
+{% block content %}
+    <style>
+        .book-detail-container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0;
+        }
+        
+        .book-detail-header {
+            background: linear-gradient(135deg, #d8e983 0%, #aeb877 100%);
+            color: white;
+            padding: 50px 30px;
+            border-radius: 25px 25px 0 0;
+            text-align: center;
+        }
+        
+        .book-detail-header h1 {
+            color: white;
+            font-size: 36px;
+            margin: 0 0 10px 0;
+        }
+        
+        .book-detail-header .author {
+            font-size: 18px;
+            opacity: 0.95;
+            font-style: italic;
+        }
+        
+        .book-detail-body {
+            background: white;
+            padding: 50px 40px;
+            border-radius: 0 0 25px 25px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+        
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .detail-item {
+            padding: 20px;
+            background: linear-gradient(135deg, #f5fde8 0%, #e8f5d8 100%);
+            border-radius: 15px;
+            border-left: 4px solid #d8e983;
+        }
+        
+        .detail-label {
+            font-weight: bold;
+            color: #2c3e50;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+        
+        .detail-value {
+            color: #34495e;
+            font-size: 18px;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .btn-back {
+            padding: 12px 40px;
+            background: linear-gradient(135deg, #d8e983 0%, #aeb877 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+        
+        .btn-back:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .btn-edit {
+            padding: 12px 40px;
+            background-color: #f39c12;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+        
+        .btn-edit:hover {
+            background-color: #e67e22;
+            transform: translateY(-2px);
+        }
+        
+        .book-stats {
+            background: linear-gradient(135deg, #d8e983 0%, #aeb877 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+            text-align: center;
+        }
+        
+        .stat-row {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .stat {
+            flex: 1;
+            min-width: 150px;
+        }
+        
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+    </style>
+    
+    <div class="book-detail-container">
+        <div class="book-detail-header">
+            <h1>{{ book.title }}</h1>
+            <div class="author">by {{ book.author }}</div>
+        </div>
+        
+        <div class="book-detail-body">
+            <div class="detail-grid">
+                <div class="detail-item">
+                    <div class="detail-label">📅 Published</div>
+                    <div class="detail-value">{{ book.published_date|date:"F j, Y" }}</div>
+                </div>
+                
+                <div class="detail-item">
+                    <div class="detail-label">📖 Pages</div>
+                    <div class="detail-value">{{ book.pages }}</div>
+                </div>
+                
+                <div class="detail-item">
+                    <div class="detail-label">🔖 ISBN</div>
+                    <div class="detail-value">{{ book.isbn }}</div>
+                </div>
+                
+                <div class="detail-item">
+                    <div class="detail-label">📝 Added to Library</div>
+                    <div class="detail-value">{{ book.date_of_entry|date:"F j, Y" }}</div>
+                </div>
+            </div>
+            
+            <div class="book-stats">
+                <div class="stat-row">
+                    <div class="stat">
+                        <div class="stat-number">{{ book.pages }}</div>
+                        <div class="stat-label">Total Pages</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">{{ book.published_date|date:"Y" }}</div>
+                        <div class="stat-label">Year Published</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <a href="{% url 'home' %}" class="btn-back">← Back to Library</a>
+            </div>
+        </div>
+    </div>
+{% endblock %}

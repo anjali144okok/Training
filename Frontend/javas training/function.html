@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+  <!--<button onclick="add(10,29)">click to call add</button>--> 
+   <button onclick="table(2)">click to print table</button>
+    <script>
+        //java script is a dynamic language (in this we dont need to define a datatype)
+       // function add(a,b){
+           // r= ' ${a} + ${b} = ${a+b}'
+           // r= a + "+" + b + "=" +(a+b)
+           // alert(r)
+        //}
+        function table(a){
+            
+            //let d1 = document.getElementById('d1');
+            for(let i=1; i<=10;i++){
+                //d1.innerHTML += `${a} * ${i} = ${a*i} `+"<br>";
+                document.write(`${a} x ${i} = ${a*i} <br>`)
+
+                }
+                //document.write('${a} x ${i} = ${a*i} <br>')
+                //console.log('${a} x ${i} = ${a*i}')
+               
+          
+
+           
+          
+            
+
+
+        }
+      /* console.log(add(10,22))
+        let mul = function(a,b){
+            return a*b
+        }
+        console.log(mul(2,5))*/
+
+    </script>
+    
+</body>
+</html>

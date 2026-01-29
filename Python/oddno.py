@@ -1,0 +1,6 @@
+'''Write a prog. list having odd no from 200 to 500'''
+l=[]
+for i in range(200,501):
+    if i%2!=0:
+        l.append(i)
+print(l)        

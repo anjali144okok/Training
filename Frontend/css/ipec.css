@@ -1,0 +1,18 @@
+h1.hover {
+    color: aqua rgb(46,247,195);
+    background-color: blue;
+}
+p{
+    color: brown;
+    background-color: aquamarine;
+}
+#id1{
+    background-color: blueviolet;
+}
+#id2{
+    background-color: aquamarine;
+}
+.one{
+    color: brown;
+    background-color:;
+}

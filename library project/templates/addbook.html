@@ -1,0 +1,161 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Book - Library Management System{% endblock %}
+
+{% block content %}
+    <style>
+        .form-container {
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 0;
+        }
+        
+        .form-header {
+            background: linear-gradient(135deg, #d8e983 0%, #aeb877 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+            border-radius: 25px 25px 0 0;
+        }
+        
+        .form-header h1 {
+            color: white;
+            margin: 0;
+            font-size: 32px;
+        }
+        
+        .form-body {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 0 0 25px 25px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+        
+        .form-body p {
+            margin-bottom: 20px;
+        }
+        
+        .form-body label {
+            display: block;
+            margin-bottom: 8px;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+        
+        .form-body input,
+        .form-body textarea {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            border: 2px solid #ecf0f1;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+        
+        .form-body input:focus,
+        .form-body textarea:focus {
+            outline: none;
+            border-color: #d8e983;
+            box-shadow: 0 0 0 3px rgba(216, 233, 131, 0.1);
+        }
+        
+        .form-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        .btn-submit {
+            padding: 12px 40px;
+            background: linear-gradient(135deg, #d8e983 0%, #aeb877 100%);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .btn-cancel {
+            padding: 12px 40px;
+            background-color: #95a5a6;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s;
+            display: inline-block;
+            text-align: center;
+        }
+        
+        .btn-cancel:hover {
+            background-color: #7f8c8d;
+            transform: translateY(-2px);
+        }
+        
+        .success-message {
+            background: linear-gradient(135deg, #d8e983 0%, #aeb877 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 500;
+        }
+        
+        .required {
+            color: #e74c3c;
+        }
+    </style>
+    
+    <div class="form-container">
+        <div class="form-header">
+            <h1>📖 Add a New Book</h1>
+        </div>
+        
+        <div class="form-body">
+            {% if success %}
+                <div class="success-message">✓ Book added successfully! Add another book or browse our collection.</div>
+            {% endif %}
+            
+            <form method="POST">
+                {% csrf_token %}
+                
+                {% for field in form %}
+                    {% if field.field.required %}
+                        <label for="{{ field.id_for_label }}">{{ field.label }} <span class="required">*</span></label>
+                    {% else %}
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {% endif %}
+                    
+                    {% if field.field.widget.input_type == 'textarea' %}
+                        {{ field }}
+                    {% else %}
+                        {{ field }}
+                    {% endif %}
+                    
+                    {% if field.errors %}
+                        <div style="color: #e74c3c; font-size: 13px; margin-top: -15px; margin-bottom: 15px;">
+                            {{ field.errors }}
+                        </div>
+                    {% endif %}
+                {% endfor %}
+                
+                <div class="form-buttons">
+                    <button type="submit" class="btn-submit">Add Book</button>
+                    <a href="{% url 'home' %}" class="btn-cancel">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+{% endblock %}

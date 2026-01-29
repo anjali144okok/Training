@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Projects</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f6fa;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .project-section {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .project-section h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 30px;
+        }
+
+        .project-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .project-card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .project-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .project-desc {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .tech-stack {
+            font-size: 13px;
+            margin-bottom: 15px;
+            color: #666;
+            font-style: italic;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 8px 12px;
+            background: #2e86de;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .btn:hover {
+            background: #1b4f72;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="project-section">
+        <h2>My Projects</h2>
+
+        <div class="project-container">
+
+            <div class="project-card">
+                <div class="project-title">CareerMatch – Job Recommendation System</div>
+                <div class="project-desc">A web-based platform that suggests jobs based on user skills and preferences using ML and filtering logic.</div>
+                <div class="tech-stack">Tech Stack: HTML, CSS, JavaScript, Python, Flask, ML</div>
+                <a href="#" class="btn">View Project</a>
+            </div>
+
+            <div class="project-card">
+                <div class="project-title">License Automation System</div>
+                <div class="project-desc">Automated Power Apps + Power Automate system to manage license requests and approvals.</div>
+                <div class="tech-stack">Tech Stack: Power Apps, Power Automate, Dataverse</div>
+                <a href="#" class="btn">View Project</a>
+            </div>
+
+            <div class="project-card">
+                <div class="project-title">Student Attendance Tracker</div>
+                <div class="project-desc">A responsive web app to track student attendance with export and analytics functionality.</div>
+                <div class="tech-stack">Tech Stack: HTML, CSS, JS, PHP, MySQL</div>
+                <a href="#" class="btn">View Project</a>
+            </div>
+
+            <div class="project-card">
+                <div class="project-title">Portfolio Website</div>
+                <div class="project-desc">A modern personal portfolio website to showcase skills, projects, and achievements.</div>
+                <div class="tech-stack">Tech Stack: HTML, CSS, JS</div>
+                <a href="#" class="btn">View Project</a>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
+
+
+        

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        p{
+            font-size:20px;
+            color:blue;
+        }
+        </style>
+</head>
+<body>
+    <input type="text" id="t1">
+    <button onclick="addTask()">Add Task</button>
+    <div id="d1"></div>
+    <script>
+        function addTask(){
+            let parent=document.getElementById("d1")
+            let newChild = document.createElement("p")
+            let deleteBtn=document.createElement("button")
+            deleteBtn.innerHTML="Delete"
+            deleteBtn.setAttribute("onclick","deletechild()")
+            newChild.innerHTML=document.getElementById('t1').value+  "   "
+            parent.appendChild(newChild)
+            deleteBtn.addEventListener('Click',(e)=>{
+                e.target.parentElement.remove()
+            })
+            newChild.addEventListener('click',(e)=>{
+                e.target.setAttribute("style",backgroundColor:'yellow')
+            })
+            
+
+        }
+        
+        
+    </script>
+    
+    
+</body>
+</html>

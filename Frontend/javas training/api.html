@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Welcome to Mymenia
+
+    </h1>
+    <button onclick="display()">Display</button>
+    <div id="d1">
+    </div>
+    <script>
+        async function display() {
+            let response =await fetch('https://www.themealdb.com/api/json/v1/1/filter.php?c=Seafood')
+            let data =await response.json()
+            let items = data.meals
+            let st = ''
+            items.forEach((item)=>{
+                st = st + `<img src="${item.strMealThumb}" alt="" width="300"><p>${item.strMeal}</p> `
+            })     
+            document.getElementById('d1').innerHTML = st       
+        }
+    </script>
+
+</body>
+</html>

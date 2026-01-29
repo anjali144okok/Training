@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}Page Not Found - Library Management System{% endblock %}
+
+{% block content %}
+    <div style="text-align: center; padding: 60px 20px;">
+        <h1 style="font-size: 72px; color: #e74c3c; margin-bottom: 20px;">404</h1>
+        <h2 style="color: #2c3e50; margin-bottom: 15px;">Page Not Found</h2>
+        <p style="font-size: 18px; color: #7f8c8d; margin-bottom: 30px;">
+            Sorry, the page you're looking for doesn't exist.
+        </p>
+        <p style="font-size: 16px; color: #7f8c8d; margin-bottom: 30px;">
+            The page might have been removed, its name changed, or is temporarily unavailable.
+        </p>
+        <a href="{% url 'home' %}" style="display: inline-block; padding: 12px 40px; background-color: #3498db; color: white; text-decoration: none; border-radius: 5px; font-weight: bold; font-size: 16px; transition: background-color 0.3s;">Go Back to Home</a>
+    </div>
+{% endblock %}
